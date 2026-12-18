@@ -13,7 +13,7 @@ import {
   workspace,
 } from 'vscode'
 
-import { mjmlToHtml } from './helper'
+import { isMJMLFile, mjmlToHtml } from './helper'
 
 export default class Linter {
   private diagnosticCollection!: DiagnosticCollection
@@ -67,7 +67,7 @@ export default class Linter {
   }
 
   private async lintDocument(textDocument: TextDocument): Promise<void> {
-    if (textDocument.languageId !== 'mjml') {
+    if (!isMJMLFile(textDocument)) {
       return
     }
 
