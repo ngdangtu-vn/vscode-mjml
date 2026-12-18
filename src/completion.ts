@@ -86,7 +86,12 @@ function isWithinOpeningTag(document: TextDocument, position: Position, regex: R
 
 export default class Completion {
   constructor(subscriptions: Disposable[]) {
-    const attributeProvider = languages.registerCompletionItemProvider('mjml', {
+    const selectors = [
+      { language: 'mjml' },
+      { language: 'html', pattern: '**/*.mjml' },
+    ]
+
+    const attributeProvider = languages.registerCompletionItemProvider(selectors, {
       provideCompletionItems(document, position) {
         const tagRegex = /<[^/](?:"[^"]*"['"]*|'[^']*'['"]*|[^'">])+>/gm
 
@@ -96,7 +101,7 @@ export default class Completion {
       },
     })
 
-    const cssPropertyProvider = languages.registerCompletionItemProvider('mjml', {
+    const cssPropertyProvider = languages.registerCompletionItemProvider(selectors, {
       provideCompletionItems(document, position) {
         const { text: lineText } = document.lineAt(position)
         const lastLineChar = lineText[position.character]
@@ -122,7 +127,7 @@ export default class Completion {
       },
     })
 
-    const cssValueProvider = languages.registerCompletionItemProvider('mjml', {
+    const cssValueProvider = languages.registerCompletionItemProvider(selectors, {
       provideCompletionItems(document, position) {
         const snippetCompletions: ProviderResult<CompletionItem[] | CompletionList> = []
 
@@ -140,7 +145,7 @@ export default class Completion {
       },
     })
 
-    const htmlTagProvider = languages.registerCompletionItemProvider('mjml', {
+    const htmlTagProvider = languages.registerCompletionItemProvider(selectors, {
       provideCompletionItems(document, position) {
         const mjTextRegex = /<\/?mj-text(?:"[^"]*"['"]*|'[^']*'['"]*|[^'">])*>/gm
         const htmlTagRegex = /<\/?[^/?mj\-.*](?:"[^"]*"['"]*|'[^']*'['"]*|[^'">])*>/gm

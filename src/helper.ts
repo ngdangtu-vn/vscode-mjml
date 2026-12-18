@@ -7,10 +7,12 @@ import mime from 'mime'
 import mjml2html from 'mjml'
 
 export function isMJMLFile(document: TextDocument): boolean {
-  return (
-    document.languageId === 'mjml' &&
+  const isPureMJML = document.languageId === 'mjml' &&
     (document.uri.scheme === 'file' || document.uri.scheme === 'untitled')
-  )
+  const isBaseHTML = document.languageId === 'html' &&
+    document.uri.scheme === 'file' &&
+    document.fileName.toLowerCase().endsWith('.mjml')
+  return isPureMJML || isBaseHTML
 }
 
 export async function mjmlToHtml(
@@ -155,7 +157,7 @@ export function warnAboutIncludes(mjmlContent: string, mjmlPath?: string): void 
 
     window.showWarningMessage(
       `This file contains ${includeTagCount} mj-include tag(s) but include processing is disabled. ` +
-        `Enable 'mjml.allowIncludes' in settings to process them.`,
+      `Enable 'mjml.allowIncludes' in settings to process them.`,
     )
     return
   }
@@ -204,7 +206,7 @@ export function warnAboutIncludes(mjmlContent: string, mjmlPath?: string): void 
   if (uncovered.length > 0) {
     window.showInformationMessage(
       `${uncovered.length} mj-include path(s) may be outside the allowed directories. ` +
-        `Add their parent folders to 'mjml.includePath': ${uncovered.join(', ')}`,
+      `Add their parent folders to 'mjml.includePath': ${uncovered.join(', ')}`,
     )
   }
 }

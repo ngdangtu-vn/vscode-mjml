@@ -254,6 +254,15 @@
           "mjml"
         ],
         "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "html",
+        "extensions": [
+          ".mjml"
+        ],
+        "filenamePatterns": [
+          "*.mjml"
+        ]
       }
     ],
     "grammars": [
@@ -267,19 +276,23 @@
       {
         "language": "mjml",
         "path": "./snippets/mjml.json"
+      },
+      {
+        "language": "html",
+        "path": "./snippets/mjml.json"
       }
     ],
     "menus": {
       "editor/title": [
         {
-          "when": "editorLangId == mjml",
+          "when": "editorLangId == mjml || (editorLangId == html && resourceExtname == .mjml)",
           "command": "mjml.previewToSide",
           "group": "navigation"
         }
       ],
       "editor/context": [
         {
-          "when": "editorLangId == mjml",
+          "when": "editorLangId == mjml || (editorLangId == html && resourceExtname == .mjml)",
           "command": "mjml.searchInDocumentation",
           "group": "mjml"
         }
